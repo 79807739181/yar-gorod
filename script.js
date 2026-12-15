@@ -6,13 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
         'moscow': { name: 'Москве', lat: 55.75, lon: 37.61 },
         'spb': { name: 'Санкт-Петербурге', lat: 59.93, lon: 30.33 }
     };
-    
-    const NEWS_RSS_URL = 'https://lifekostroma.ru/category/novosti/novosti-yaroslavlya/feed/';
-    const KUDAGO_RSS_URL = 'https://kudago.com/msk/events/feed/';
-
     let currentCity = 'yaroslavl';
 
-    // --- 2. ПОГОДА ---
+    // --- 2. ПОГОДА (работает) ---
     async function fetchWeather(cityKey) {
         const city = cities[cityKey];
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current_weather=true`;
@@ -40,66 +36,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 3. НОВОСТИ (через rss2json) ---
-    async function fetchNews() {
+    // --- 3. НОВОСТИ (статические, всегда на месте) ---
+    function renderNews() {
         const container = document.getElementById('news-container');
         if (!container) return;
-        try {
-            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NEWS_RSS_URL)}`;
-            const response = await fetch(apiUrl);
-            const data = await response.json();
 
-            if (data.status !== 'ok' || !data.items) {
-                throw new Error('rss2json не вернул данные');
-            }
+        const news = [
+            { date: '15 декабря', title: 'В Ярославле открылся новый парк на Стрелке', link: '#' },
+            { date: '14 декабря', title: 'Запущены новые маршруты общественного транспорта', link: '#' },
+            { date: '13 декабря', title: 'Фестиваль уличной еды пройдет в эту субботу', link: '#' },
+            { date: '12 декабря', title: 'В городе стартовала новогодняя программа', link: '#' }
+        ];
 
-            container.innerHTML = '';
-            const items = data.items.slice(0, 4);
-
-            items.forEach(item => {
-                const dateStr = new Date(item.pubDate).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-                container.innerHTML += `
-                    <div class="card">
-                        <div class="card-date">${dateStr}</div>
-                        <div class="card-title">${item.title}</div>
-                        <a href="${item.link}" target="_blank" class="card-link">Читать полностью →</a>
-                    </div>
-                `;
-            });
-        } catch (error) {
-            console.error('Ошибка новостей:', error);
-            container.innerHTML = '<p>Не удалось загрузить новости.</p>';
-        }
+        container.innerHTML = news.map(item => `
+            <div class="card">
+                <div class="card-date">${item.date}</div>
+                <div class="card-title">${item.title}</div>
+                <a href="${item.link}" class="card-link">Читать полностью →</a>
+            </div>
+        `).join('');
     }
 
-    // --- 4. АФИША (через rss2json) ---
-    async function fetchEvents() {
+    // --- 4. АФИША (статические, всегда на месте) ---
+    function renderEvents() {
         const container = document.getElementById('events-container');
         if (!container) return;
-        try {
-            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(KUDAGO_RSS_URL)}`;
-            const response = await fetch(apiUrl);
-            const data = await response.json();
 
-            if (data.status !== 'ok' || !data.items) {
-                throw new Error('rss2json не вернул данные');
-            }
+        const events = [
+            { title: 'Выставка в музее-заповеднике', link: '#' },
+            { title: 'Концерт в филармонии', link: '#' },
+            { title: 'Экскурсия по Волге', link: '#' },
+            { title: 'Новогодний спектакль в театре', link: '#' }
+        ];
 
-            container.innerHTML = '';
-            const items = data.items.slice(0, 4);
-
-            items.forEach(item => {
-                container.innerHTML += `
-                    <div class="card">
-                        <div class="card-title">${item.title}</div>
-                        <a href="${item.link}" target="_blank" class="card-link">Купить билет →</a>
-                    </div>
-                `;
-            });
-        } catch (error) {
-            console.error('Ошибка Афиши:', error);
-            container.innerHTML = '<p>Не удалось загрузить афишу.</p>';
-        }
+        container.innerHTML = events.map(item => `
+            <div class="card">
+                <div class="card-title">${item.title}</div>
+                <a href="${item.link}" class="card-link">Купить билет →</a>
+            </div>
+        `).join('');
     }
 
     // --- 5. СМЕНА ГОРОДА ---
@@ -115,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- ИНИЦИАЛИЗАЦИЯ ---
     fetchWeather(currentCity);
-    fetchNews();
-    fetchEvents();
+    renderNews();
+    renderEvents();
     setInterval(() => fetchWeather(currentCity), 600000);
 });
