@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Городской Портал | Ярославль</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Анимация погоды на фоне -->
+    <div id="weather-overlay" class="weather-overlay"></div>
+
+    <!-- Шапка -->
+    <header>
+        <h1>Городской Портал</h1>
+        
+        <div class="header-controls">
+            <select id="city-select">
+                <option value="yaroslavl">Ярославль</option>
+                <option value="moscow">Москва</option>
+                <option value="spb">Санкт-Петербург</option>
+            </select>
+
+            <div class="weather-widget">
+                <span id="weather-icon">☀️</span>
+                <span id="weather-temp">--°C</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный заголовок -->
+        <section class="hero">
+            <h2 id="main-title">Главное в Ярославле</h2>
+        </section>
+
+        <!-- Новости Telegram -->
+        <section class="section-container">
+            <h3 class="section-title">📢 Новости Telegram</h3>
+            <div id="news-container" class="grid">
+                <p>Загрузка новостей...</p>
+            </div>
+        </section>
+
+        <!-- Афиша -->
+        <section class="section-container">
+            <h3 class="section-title">🎉 Афиша событий</h3>
+            <div id="events-container" class="grid">
+                <p>Загрузка афиши...</p>
+            </div>
+        </section>
+
+        <!-- Реклама -->
+        <section class="section-container">
+            <div class="ad-banner">
+                <h3>Стань партнером портала!</h3>
+                <p>Размести свою рекламу здесь и получи тысячи просмотров.</p>
+                <button>Связаться с нами</button>
+            </div>
+        </section>
+
+        <!-- Карты (Заглушки) -->
+        <section class="section-container maps-grid">
+            <div class="map-placeholder">
+                <h4>📍 Куда сходить</h4>
+                <p>(Здесь будет карта 2ГИС)</p>
+            </div>
+            <div class="map-placeholder">
+                <h4>🚗 Пробки и аварии</h4>
+                <p>(Здесь будет карта 2ГИС)</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <p>© 2024 Городской Портал. Все права защищены.</p>
+        <div class="footer-links">
+            <a href="#">ВКонтакте</a>
+            <a href="#">Telegram</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
