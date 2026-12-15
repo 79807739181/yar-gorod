@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
 
     // --- 1. КОНФИГУРАЦИЯ ---
@@ -8,16 +7,19 @@ document.addEventListener('DOMContentLoaded', () => {
         'spb': { name: 'Санкт-Петербурге', lat: 59.93, lon: 30.33 }
     };
     
+    // RSS-лента новостей Ярославля
     const NEWS_RSS_URL = 'https://lifekostroma.ru/category/novosti/novosti-yaroslavlya/feed/';
+    // RSS-лента афиши KudaGo (Москва для теста)
     const KUDAGO_RSS_URL = 'https://kudago.com/msk/events/feed/';
 
     let currentCity = 'yaroslavl';
     
-    // Прокси и читалки
+    // Список прокси-сервисов (пробуем по очереди)
     const proxies = [
-        'https://r.jina.ai/http://', // читалка Jina
-        'https://api.allorigins.win/get?url=',
-        'https://api.codetabs.com/v1/proxy?quest='
+        'https://api.allorigins.win/raw?url=',
+        'https://api.codetabs.com/v1/proxy?quest=',
+        'https://corsproxy.io/?url=',
+        'https://r.jina.ai/http://'
     ];
 
     async function fetchWithProxy(url) {
@@ -30,17 +32,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     requestUrl = proxy + encodeURIComponent(url);
                 }
                 
+                console.log(`Пробую прокси: ${proxy}`);
                 const response = await fetch(requestUrl);
+                
                 if (response.ok) {
                     const text = await response.text();
-                    // Если allorigins вернул JSON
-                    if (proxy.includes('allorigins')) {
-                        try { return JSON.parse(text).contents; } catch(e) { return text; }
-                    }
+                    console.log(`Успех через ${proxy}, длина: ${text.length}`);
                     return text;
                 }
             } catch (e) {
-                console.warn(`Прокси ${proxy} не сработал`);
+                console.warn(`Прокси ${proxy} не сработал:`, e.message);
             }
         }
         throw new Error('Все прокси недоступны');
@@ -77,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 4. НОВОСТИ (RSS) ---
+    // --- 3. НОВОСТИ (RSS) ---
     async function fetchNews() {
         const container = document.getElementById('news-container');
         if (!container) return;
@@ -117,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 5. АФИША (KudaGo RSS) ---
+    // --- 4. АФИША (KudaGo RSS) ---
     async function fetchEvents() {
         const container = document.getElementById('events-container');
         if (!container) return;
@@ -151,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 6. СМЕНА ГОРОДА ---
+    // --- 5. СМЕНА ГОРОДА ---
     const citySelect = document.getElementById('city-select');
     if (citySelect) {
         citySelect.addEventListener('change', (e) => {
