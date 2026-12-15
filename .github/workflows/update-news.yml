@@ -5,6 +5,9 @@ on:
     - cron: '0 * * * *'   # Каждый час
   workflow_dispatch:        # Кнопка для ручного запуска
 
+permissions:
+  contents: write           # Разрешение на запись (чтобы робот мог коммитить)
+
 jobs:
   update-news:
     runs-on: ubuntu-latest
