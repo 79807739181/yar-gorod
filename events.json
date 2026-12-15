@@ -1,6 +1,18 @@
 [
   {
-    "title": "Загрузка афиши...",
-    "link": "#"
+    "title": "Концерты",
+    "link": "https://lifekostroma.ru/afisha/koncerty-v-kostrome.html"
+  },
+  {
+    "title": "Спектакли",
+    "link": "https://lifekostroma.ru/afisha/spektakli-v-kostrome.html"
+  },
+  {
+    "title": "Выставки",
+    "link": "https://lifekostroma.ru/afisha/vystavki-v-kostrome.html"
+  },
+  {
+    "title": "Цирковые представления",
+    "link": "https://lifekostroma.ru/afisha/cirk-kostroma-afisha.html"
   }
 ]
