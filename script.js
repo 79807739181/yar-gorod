@@ -6,42 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'moscow': { name: 'Москве', lat: 55.75, lon: 37.61 },
         'spb': { name: 'Санкт-Петербурге', lat: 59.93, lon: 30.33 }
     };
-    
-    const NEWS_RSS_URL = 'https://lifekostroma.ru/category/novosti/novosti-yaroslavlya/feed/';
-    
-    // Несколько вариантов RSS для афиши (скрипт попробует по очереди)
-    const EVENT_RSS_URLS = [
-        'https://kudago.com/msk/events/feed/',
-        'https://lifekostroma.ru/category/afisha/feed/',
-        'https://lifekostroma.ru/category/afisha-yaroslavlya/feed/'
-    ];
-
     let currentCity = 'yaroslavl';
-
-    const proxies = [
-        'https://api.allorigins.win/raw?url=',
-        'https://api.codetabs.com/v1/proxy?quest=',
-        'https://corsproxy.io/?url=',
-        'https://r.jina.ai/http://'
-    ];
-
-    async function fetchWithProxy(url) {
-        for (let proxy of proxies) {
-            try {
-                let requestUrl;
-                if (proxy.includes('jina.ai')) {
-                    requestUrl = proxy + url.replace(/^https?:\/\//, '');
-                } else {
-                    requestUrl = proxy + encodeURIComponent(url);
-                }
-                const response = await fetch(requestUrl);
-                if (response.ok) return await response.text();
-            } catch (e) {
-                console.warn(`Прокси ${proxy} не сработал`);
-            }
-        }
-        throw new Error('Все прокси недоступны');
-    }
 
     // --- 2. ПОГОДА ---
     async function fetchWeather(cityKey) {
@@ -71,78 +36,47 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 3. НОВОСТИ (RSS) ---
+    // --- 3. НОВОСТИ: читаем из news.json ---
     async function fetchNews() {
         const container = document.getElementById('news-container');
         if (!container) return;
         try {
-            const xmlText = await fetchWithProxy(NEWS_RSS_URL);
-            const parser = new DOMParser();
-            const xmlDoc = parser.parseFromString(xmlText, "text/xml");
-            const items = xmlDoc.querySelectorAll("item");
+            const response = await fetch('./news.json');
+            const data = await response.json();
             container.innerHTML = '';
-            let count = 0;
-            for (let i = 0; i < items.length && count < 4; i++) {
-                const title = items[i].querySelector("title")?.textContent;
-                const link = items[i].querySelector("link")?.textContent;
-                const pubDate = items[i].querySelector("pubDate")?.textContent;
-                if (title && link) {
-                    const dateStr = new Date(pubDate).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-                    container.innerHTML += `
-                        <div class="card">
-                            <div class="card-date">${dateStr}</div>
-                            <div class="card-title">${title}</div>
-                            <a href="${link}" target="_blank" class="card-link">Читать полностью →</a>
-                        </div>
-                    `;
-                    count++;
-                }
-            }
-            if (count === 0) container.innerHTML = '<p>Пока нет новостей.</p>';
+            data.slice(0, 4).forEach(item => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-date">${item.date}</div>
+                        <div class="card-title">${item.title}</div>
+                        <a href="${item.link}" target="_blank" class="card-link">Читать полностью →</a>
+                    </div>
+                `;
+            });
         } catch (error) {
             console.error('Ошибка новостей:', error);
             container.innerHTML = '<p>Не удалось загрузить новости.</p>';
         }
     }
 
-    // --- 4. АФИША (перебор нескольких RSS) ---
+    // --- 4. АФИША: читаем из events.json ---
     async function fetchEvents() {
         const container = document.getElementById('events-container');
         if (!container) return;
-
-        let loaded = false;
-
-        for (let rssUrl of EVENT_RSS_URLS) {
-            try {
-                const xmlText = await fetchWithProxy(rssUrl);
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xmlText, "text/xml");
-                const items = xmlDoc.querySelectorAll("item");
-                if (items.length === 0) continue;
-
-                container.innerHTML = '';
-                for (let i = 0; i < 4; i++) {
-                    if (items[i]) {
-                        const title = items[i].querySelector("title")?.textContent;
-                        const link = items[i].querySelector("link")?.textContent;
-                        if (title && link) {
-                            container.innerHTML += `
-                                <div class="card">
-                                    <div class="card-title">${title}</div>
-                                    <a href="${link}" target="_blank" class="card-link">Подробнее →</a>
-                                </div>
-                            `;
-                        }
-                    }
-                }
-                loaded = true;
-                break;
-            } catch (e) {
-                console.warn(`RSS афиши ${rssUrl} не сработал`);
-            }
-        }
-
-        if (!loaded) {
+        try {
+            const response = await fetch('./events.json');
+            const data = await response.json();
+            container.innerHTML = '';
+            data.slice(0, 4).forEach(item => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title">${item.title}</div>
+                        <a href="${item.link}" target="_blank" class="card-link">Подробнее →</a>
+                    </div>
+                `;
+            });
+        } catch (error) {
+            console.error('Ошибка афиши:', error);
             container.innerHTML = '<p>Не удалось загрузить афишу.</p>';
         }
     }
