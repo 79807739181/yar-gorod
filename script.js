@@ -11,36 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const KUDAGO_RSS_URL = 'https://kudago.com/msk/events/feed/';
 
     let currentCity = 'yaroslavl';
-    
-    const proxies = [
-        'https://api.allorigins.win/raw?url=',
-        'https://api.codetabs.com/v1/proxy?quest=',
-        'https://corsproxy.io/?url=',
-        'https://r.jina.ai/http://'
-    ];
-
-    async function fetchWithProxy(url) {
-        for (let proxy of proxies) {
-            try {
-                let requestUrl;
-                if (proxy.includes('jina.ai')) {
-                    requestUrl = proxy + url.replace(/^https?:\/\//, '');
-                } else {
-                    requestUrl = proxy + encodeURIComponent(url);
-                }
-                console.log(`Пробую прокси: ${proxy}`);
-                const response = await fetch(requestUrl);
-                if (response.ok) {
-                    const text = await response.text();
-                    console.log(`Успех через ${proxy}`);
-                    return text;
-                }
-            } catch (e) {
-                console.warn(`Прокси ${proxy} не сработал`);
-            }
-        }
-        throw new Error('Все прокси недоступны');
-    }
 
     // --- 2. ПОГОДА ---
     async function fetchWeather(cityKey) {
@@ -70,66 +40,62 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 3. НОВОСТИ (RSS) ---
+    // --- 3. НОВОСТИ (через rss2json) ---
     async function fetchNews() {
         const container = document.getElementById('news-container');
         if (!container) return;
         try {
-            const xmlText = await fetchWithProxy(NEWS_RSS_URL);
-            const parser = new DOMParser();
-            const xmlDoc = parser.parseFromString(xmlText, "text/xml");
-            const items = xmlDoc.querySelectorAll("item");
-            container.innerHTML = '';
-            let count = 0;
-            for (let i = 0; i < items.length && count < 4; i++) {
-                const title = items[i].querySelector("title")?.textContent;
-                const link = items[i].querySelector("link")?.textContent;
-                const pubDate = items[i].querySelector("pubDate")?.textContent;
-                if (title && link) {
-                    const dateObj = new Date(pubDate);
-                    const dateStr = dateObj.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-                    container.innerHTML += `
-                        <div class="card">
-                            <div class="card-date">${dateStr}</div>
-                            <div class="card-title">${title}</div>
-                            <a href="${link}" target="_blank" class="card-link">Читать полностью →</a>
-                        </div>
-                    `;
-                    count++;
-                }
+            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NEWS_RSS_URL)}`;
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+
+            if (data.status !== 'ok' || !data.items) {
+                throw new Error('rss2json не вернул данные');
             }
-            if (count === 0) container.innerHTML = '<p>Пока нет новостей.</p>';
+
+            container.innerHTML = '';
+            const items = data.items.slice(0, 4);
+
+            items.forEach(item => {
+                const dateStr = new Date(item.pubDate).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-date">${dateStr}</div>
+                        <div class="card-title">${item.title}</div>
+                        <a href="${item.link}" target="_blank" class="card-link">Читать полностью →</a>
+                    </div>
+                `;
+            });
         } catch (error) {
             console.error('Ошибка новостей:', error);
             container.innerHTML = '<p>Не удалось загрузить новости.</p>';
         }
     }
 
-    // --- 4. АФИША (KudaGo RSS) ---
+    // --- 4. АФИША (через rss2json) ---
     async function fetchEvents() {
         const container = document.getElementById('events-container');
         if (!container) return;
         try {
-            const xmlText = await fetchWithProxy(KUDAGO_RSS_URL);
-            const parser = new DOMParser();
-            const xmlDoc = parser.parseFromString(xmlText, "text/xml");
-            const items = xmlDoc.querySelectorAll("item");
-            container.innerHTML = '';
-            for (let i = 0; i < 4; i++) {
-                if (items[i]) {
-                    const title = items[i].querySelector("title")?.textContent;
-                    const link = items[i].querySelector("link")?.textContent;
-                    if (title && link) {
-                        container.innerHTML += `
-                            <div class="card">
-                                <div class="card-title">${title}</div>
-                                <a href="${link}" target="_blank" class="card-link">Купить билет →</a>
-                            </div>
-                        `;
-                    }
-                }
+            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(KUDAGO_RSS_URL)}`;
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+
+            if (data.status !== 'ok' || !data.items) {
+                throw new Error('rss2json не вернул данные');
             }
-            if (container.innerHTML === '') container.innerHTML = '<p>Пока нет событий.</p>';
+
+            container.innerHTML = '';
+            const items = data.items.slice(0, 4);
+
+            items.forEach(item => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title">${item.title}</div>
+                        <a href="${item.link}" target="_blank" class="card-link">Купить билет →</a>
+                    </div>
+                `;
+            });
         } catch (error) {
             console.error('Ошибка Афиши:', error);
             container.innerHTML = '<p>Не удалось загрузить афишу.</p>';
