@@ -1,12 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Городской Портал | Ярославль</title>
-    
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
@@ -20,14 +17,12 @@
     <!-- Шапка -->
     <header>
         <h1>Городской Портал</h1>
-        
         <div class="header-controls">
             <select id="city-select">
                 <option value="yaroslavl">Ярославль</option>
                 <option value="moscow">Москва</option>
                 <option value="spb">Санкт-Петербург</option>
             </select>
-
             <div class="weather-widget">
                 <span id="weather-icon">☀️</span>
                 <span id="weather-temp">--°C</span>
@@ -41,7 +36,7 @@
             <h2 id="main-title">Главное в Ярославле</h2>
         </section>
 
-        <!-- Новости Telegram -->
+        <!-- Новости -->
         <section class="section-container">
             <h3 class="section-title">📢 Новости Telegram</h3>
             <div id="news-container" class="grid">
@@ -66,22 +61,22 @@
             </div>
         </section>
 
-        <!-- Карты (Заглушки) -->
+        <!-- Карты Яндекс -->
         <section class="section-container maps-grid">
-            <div class="map-placeholder">
-                <h4>📍 Куда сходить</h4>
-                <p>(Здесь будет карта 2ГИС)</p>
+            <div class="map-container">
+                <h4>📍 Куда сходить в Ярославле</h4>
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=39.8845%2C57.6261&z=13&l=map&text=достопримечательности%20Ярославля" width="100%" height="350" frameborder="0" allowfullscreen="true"></iframe>
             </div>
-            <div class="map-placeholder">
+            <div class="map-container">
                 <h4>🚗 Пробки и аварии</h4>
-                <p>(Здесь будет карта 2ГИС)</p>
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=39.8845%2C57.6261&z=13&l=map&trf=1&text=Ярославль" width="100%" height="350" frameborder="0" allowfullscreen="true"></iframe>
             </div>
         </section>
     </main>
 
     <!-- Подвал -->
     <footer>
-        <p>© 2024 Городской Портал. Все права защищены.</p>
+        <p>© 2026 Городской Портал. Все права защищены.</p>
         <div class="footer-links">
             <a href="#">ВКонтакте</a>
             <a href="#">Telegram</a>
