@@ -2,9 +2,9 @@ name: Update News and Events
 
 on:
   schedule:
-    - cron: '0 * * * *'      # Ярославль
-    - cron: '5 * * * *'      # Москва
-    - cron: '10 * * * *'     # Санкт-Петербург
+    - cron: '0 * * * *'      # Ярославль (каждый час в :00)
+    - cron: '5 * * * *'      # Москва (каждый час в :05)
+    - cron: '10 * * * *'     # Санкт-Петербург (каждый час в :10)
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch RSS and send to Telegram
+      - name: Fetch RSS and send to Telegram (with dedup)
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -40,6 +40,14 @@ jobs:
               5: 'мая', 6: 'июня', 7: 'июля', 8: 'августа',
               9: 'сентября', 10: 'октября', 11: 'ноября', 12: 'декабря'
           }
+
+          # Загружаем историю отправленных ссылок (чтобы не дублировать)
+          SENT_FILE = 'sent.json'
+          if os.path.exists(SENT_FILE):
+              with open(SENT_FILE, 'r', encoding='utf-8') as f:
+                  sent_links = set(json.load(f))
+          else:
+              sent_links = set()
 
           def pick_emoji(title):
               t = title.lower()
@@ -86,8 +94,8 @@ jobs:
                   "emoji": "🌆",
                   "fallback": "https://picsum.photos/800/450?random=2",
                   "news": [
-                      "https://www.m24.ru/rss.xml",
-                      "https://moslenta.ru/rss"
+                      "https://www.mos.ru/rss",
+                      "https://freenewsapi.ai/v1/rss?host=www.m24.ru&size=50"
                   ],
                   "events": [
                       "https://kudago.com/msk/events/feed/"
@@ -98,8 +106,8 @@ jobs:
                   "emoji": "🌉",
                   "fallback": "https://picsum.photos/800/450?random=3",
                   "news": [
-                      "https://www.fontanka.ru/fontanka.rss",
-                      "https://spbdnevnik.ru/rss"
+                      "https://piter.tv/rss/",
+                      "https://www.fontanka.ru/rss-feeds/rss.xml"
                   ],
                   "events": [
                       "https://kudago.com/spb/events/feed/"
@@ -195,6 +203,7 @@ jobs:
           if not news:
               news = [{"title": "Не удалось загрузить новости", "link": "#", "date": "Сегодня", "image": None}]
 
+          # Сохраняем в JSON (для сайта)
           with open(f'news-{city_key}.json', 'w', encoding='utf-8') as f:
               json.dump(news, f, ensure_ascii=False, indent=2)
 
@@ -209,7 +218,14 @@ jobs:
           with open(f'events-{city_key}.json', 'w', encoding='utf-8') as f:
               json.dump(events, f, ensure_ascii=False, indent=2)
 
-          for item in news[:3]:
+          # Отправляем в Telegram только новые новости (которых нет в sent_links)
+          new_items = [item for item in news if item['link'] not in sent_links and item['link'] != '#']
+
+          # Если новых нет, но это первый запуск (sent_links пуст) — отправляем первые 3
+          if not new_items and not sent_links:
+              new_items = news[:3]
+
+          for item in new_items[:3]:
               topic_emoji = pick_emoji(item['title'])
               caption = (
                   f"{cfg['emoji']} <b>{cfg['name']}</b>\n"
@@ -223,15 +239,20 @@ jobs:
               if not ok:
                   send_telegram_text(caption)
 
+              sent_links.add(item['link'])
               time.sleep(1)
 
-          print(f"Done for {city_key}")
+          # Сохраняем обновлённый список отправленных ссылок
+          with open(SENT_FILE, 'w', encoding='utf-8') as f:
+              json.dump(list(sent_links), f, ensure_ascii=False, indent=2)
+
+          print(f"Done for {city_key}. New items sent: {len(new_items)}")
           EOF
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add news-*.json events-*.json
-          git diff --staged --quiet || git commit -m "Auto-update data for all cities"
+          git add news-*.json events-*.json sent.json
+          git diff --staged --quiet || git commit -m "Auto-update data and sent history"
           git push
