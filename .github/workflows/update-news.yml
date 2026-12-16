@@ -2,7 +2,9 @@ name: Update News and Events
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '0 * * * *'      # Ярославль
+    - cron: '5 * * * *'      # Москва
+    - cron: '10 * * * *'     # Санкт-Петербург
   workflow_dispatch:
 
 permissions:
@@ -27,13 +29,30 @@ jobs:
           import json
           from datetime import datetime
           import os
+          import re
+          import time
 
           token = os.environ.get('TG_TOKEN', '')
           chat_id = os.environ.get('TG_CHAT', '')
 
+          MONTHS_RU = {
+              1: 'января', 2: 'февраля', 3: 'марта', 4: 'апреля',
+              5: 'мая', 6: 'июня', 7: 'июля', 8: 'августа',
+              9: 'сентября', 10: 'октября', 11: 'ноября', 12: 'декабря'
+          }
+
+          now_minute = datetime.utcnow().minute
+          if now_minute < 5:
+              target_city = "yaroslavl"
+          elif now_minute < 10:
+              target_city = "moscow"
+          else:
+              target_city = "spb"
+
           cities = {
               "yaroslavl": {
                   "name": "Ярославль",
+                  "emoji": "🏙️",
                   "news": "https://lifekostroma.ru/category/novosti/novosti-yaroslavlya/feed/",
                   "events": [
                       "https://lifekostroma.ru/category/afisha/feed/",
@@ -42,15 +61,42 @@ jobs:
               },
               "moscow": {
                   "name": "Москва",
+                  "emoji": "🌆",
                   "news": "https://lifekostroma.ru/category/novosti/feed/",
                   "events": ["https://kudago.com/msk/events/feed/"]
               },
               "spb": {
                   "name": "Санкт-Петербург",
+                  "emoji": "🌉",
                   "news": "https://lifekostroma.ru/category/novosti/feed/",
                   "events": ["https://kudago.com/spb/events/feed/"]
               }
           }
+
+          def extract_image(item):
+              # enclosure
+              enclosure = item.find('enclosure')
+              if enclosure is not None and enclosure.get('url'):
+                  return enclosure.get('url')
+              # media:content
+              for child in item:
+                  if 'content' in child.tag and child.get('url'):
+                      return child.get('url')
+                  if 'thumbnail' in child.tag and child.get('url'):
+                      return child.get('url')
+              # media:group
+              for child in item:
+                  if 'group' in child.tag:
+                      for sub in child:
+                          if sub.get('url'):
+                              return sub.get('url')
+              # image inside description
+              desc = item.find('description')
+              if desc is not None and desc.text:
+                  match = re.search(r'<img[^>]+src="([^"]+)"', desc.text)
+                  if match:
+                      return match.group(1)
+              return None
 
           def fetch_rss(url, limit=5):
               try:
@@ -63,21 +109,40 @@ jobs:
                       title = item.find('title').text if item.find('title') is not None else ''
                       link = item.find('link').text if item.find('link') is not None else '#'
                       pub_date = item.find('pubDate').text if item.find('pubDate') is not None else ''
+                      image = extract_image(item)
                       try:
                           dt = datetime.strptime(pub_date, '%a, %d %b %Y %H:%M:%S %z')
-                          date_str = dt.strftime('%d %B')
+                          date_str = f"{dt.day} {MONTHS_RU[dt.month]}"
                       except:
                           date_str = 'Сегодня'
-                      result.append({"title": title, "link": link, "date": date_str})
+                      result.append({"title": title, "link": link, "date": date_str, "image": image})
                   return result
               except Exception as e:
                   print(f"Error {url}: {e}")
                   return []
 
-          def send_telegram(text):
+          def send_telegram_photo(photo_url, caption):
               if not token or not chat_id:
-                  print("Telegram skipped: no token/chat_id")
-                  return
+                  return False
+              try:
+                  url = f"https://api.telegram.org/bot{token}/sendPhoto"
+                  data = urllib.parse.urlencode({
+                      'chat_id': chat_id,
+                      'photo': photo_url,
+                      'caption': caption,
+                      'parse_mode': 'HTML'
+                  }).encode()
+                  req = urllib.request.Request(url, data=data)
+                  urllib.request.urlopen(req, timeout=20)
+                  print("Photo sent")
+                  return True
+              except Exception as e:
+                  print(f"Photo error: {e}")
+                  return False
+
+          def send_telegram_text(text):
+              if not token or not chat_id:
+                  return False
               try:
                   url = f"https://api.telegram.org/bot{token}/sendMessage"
                   data = urllib.parse.urlencode({
@@ -88,40 +153,47 @@ jobs:
                   }).encode()
                   req = urllib.request.Request(url, data=data)
                   urllib.request.urlopen(req, timeout=20)
-                  print("Telegram message sent")
+                  print("Text sent")
+                  return True
               except Exception as e:
-                  print(f"Telegram error: {e}")
+                  print(f"Text error: {e}")
+                  return False
 
-          all_messages = []
+          city_key = target_city
+          cfg = cities[city_key]
 
-          for city_key, cfg in cities.items():
-              news = fetch_rss(cfg["news"])
-              if not news:
-                  news = [{"title": "Не удалось загрузить новости", "link": "#", "date": "Сегодня"}]
-              with open(f'news-{city_key}.json', 'w', encoding='utf-8') as f:
-                  json.dump(news, f, ensure_ascii=False, indent=2)
+          news = fetch_rss(cfg["news"])
+          if not news:
+              news = [{"title": "Не удалось загрузить новости", "link": "#", "date": "Сегодня", "image": None}]
 
-              events = []
-              for url in cfg["events"]:
-                  events = fetch_rss(url)
-                  if events:
-                      break
-              if not events:
-                  events = [{"title": "Пока нет событий", "link": "#"}]
-              with open(f'events-{city_key}.json', 'w', encoding='utf-8') as f:
-                  json.dump(events, f, ensure_ascii=False, indent=2)
+          with open(f'news-{city_key}.json', 'w', encoding='utf-8') as f:
+              json.dump(news, f, ensure_ascii=False, indent=2)
 
-              for item in news[:2]:
-                  all_messages.append(f"<b>{cfg['name']}</b> | {item['date']}\n{item['title']}\n{item['link']}")
+          events = []
+          for url in cfg["events"]:
+              events = fetch_rss(url)
+              if events:
+                  break
+          if not events:
+              events = [{"title": "Пока нет событий", "link": "#", "date": "Сегодня", "image": None}]
 
-          if all_messages:
-              text = "\n\n".join(all_messages)
-              # Telegram ограничивает длину сообщения 4096 символами
-              if len(text) > 4000:
-                  text = text[:4000] + "\n\n..."
-              send_telegram(text)
+          with open(f'events-{city_key}.json', 'w', encoding='utf-8') as f:
+              json.dump(events, f, ensure_ascii=False, indent=2)
 
-          print("All cities updated")
+          # Отправляем каждую новость отдельным сообщением
+          for i, item in enumerate(news[:3]):
+              caption = f"{cfg['emoji']} <b>{cfg['name']}</b>\n📌 {item['date']}\n<b>{item['title']}</b>\n<a href='{item['link']}'>Читать полностью →</a>"
+
+              if item.get('image'):
+                  ok = send_telegram_photo(item['image'], caption)
+                  if not ok:
+                      send_telegram_text(caption)
+              else:
+                  send_telegram_text(caption)
+
+              time.sleep(1)  # пауза между сообщениями
+
+          print(f"Done for {city_key}")
           EOF
 
       - name: Commit and push
