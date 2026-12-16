@@ -41,6 +41,25 @@ jobs:
               9: 'сентября', 10: 'октября', 11: 'ноября', 12: 'декабря'
           }
 
+          def pick_emoji(title):
+              t = title.lower()
+              if any(w in t for w in ['пожар', 'огонь', 'возгорание']): return '🔥'
+              if any(w in t for w in ['дтп', 'авария', 'дорог', 'транспорт', 'пробк', 'маршрут']): return '🚗'
+              if any(w in t for w in ['больниц', 'медиц', 'врач', 'здоров', 'роддом', 'перинатал']): return '🏥'
+              if any(w in t for w in ['праздник', 'фестиваль', 'концерт', 'ёлка', 'новый год', 'рождеств']): return '🎉'
+              if any(w in t for w in ['погод', 'снег', 'дождь', 'мороз', 'ветер', 'метель']): return '🌦️'
+              if any(w in t for w in ['спорт', 'матч', 'футбол', 'хоккей', 'олимпиад']): return '⚽'
+              if any(w in t for w in ['школ', 'образован', 'студент', 'вуз', 'урок']): return '🎓'
+              if any(w in t for w in ['суд', 'полиц', 'мвд', 'преступ', 'кража', 'убийств']): return '🚨'
+              if any(w in t for w in ['выбор', 'дума', 'депутат', 'мэр', 'голосован']): return '🗳️'
+              if any(w in t for w in ['эконом', 'бюджет', 'налог', 'финанс', 'цен']): return '💰'
+              if any(w in t for w in ['культур', 'музей', 'выставк', 'театр', 'кино']): return '🎭'
+              if any(w in t for w in ['строительств', 'ремонт', 'открыт', 'запуск']): return '🏗️'
+              if any(w in t for w in ['природ', 'эколог', 'парк', 'лес', 'река']): return '🌿'
+              if any(w in t for w in ['вода', 'водоочист', 'жкх', 'коммунал']): return '💧'
+              if any(w in t for w in ['животн', 'собак', 'кошк', 'зоопарк']): return '🐾'
+              return '📰'
+
           now_minute = datetime.utcnow().minute
           if now_minute < 5:
               target_city = "yaroslavl"
@@ -53,6 +72,7 @@ jobs:
               "yaroslavl": {
                   "name": "Ярославль",
                   "emoji": "🏙️",
+                  "fallback": "https://picsum.photos/800/450?random=1",
                   "news": "https://lifekostroma.ru/category/novosti/novosti-yaroslavlya/feed/",
                   "events": [
                       "https://lifekostroma.ru/category/afisha/feed/",
@@ -62,35 +82,28 @@ jobs:
               "moscow": {
                   "name": "Москва",
                   "emoji": "🌆",
-                  "news": "https://lifekostroma.ru/category/novosti/feed/",
+                  "fallback": "https://picsum.photos/800/450?random=2",
+                  "news": "https://www.m24.ru/rss.xml",
                   "events": ["https://kudago.com/msk/events/feed/"]
               },
               "spb": {
                   "name": "Санкт-Петербург",
                   "emoji": "🌉",
-                  "news": "https://lifekostroma.ru/category/novosti/feed/",
+                  "fallback": "https://picsum.photos/800/450?random=3",
+                  "news": "https://www.fontanka.ru/fontanka.rss",
                   "events": ["https://kudago.com/spb/events/feed/"]
               }
           }
 
           def extract_image(item):
-              # enclosure
               enclosure = item.find('enclosure')
               if enclosure is not None and enclosure.get('url'):
                   return enclosure.get('url')
-              # media:content
               for child in item:
                   if 'content' in child.tag and child.get('url'):
                       return child.get('url')
                   if 'thumbnail' in child.tag and child.get('url'):
                       return child.get('url')
-              # media:group
-              for child in item:
-                  if 'group' in child.tag:
-                      for sub in child:
-                          if sub.get('url'):
-                              return sub.get('url')
-              # image inside description
               desc = item.find('description')
               if desc is not None and desc.text:
                   match = re.search(r'<img[^>]+src="([^"]+)"', desc.text)
@@ -180,18 +193,21 @@ jobs:
           with open(f'events-{city_key}.json', 'w', encoding='utf-8') as f:
               json.dump(events, f, ensure_ascii=False, indent=2)
 
-          # Отправляем каждую новость отдельным сообщением
-          for i, item in enumerate(news[:3]):
-              caption = f"{cfg['emoji']} <b>{cfg['name']}</b>\n📌 {item['date']}\n<b>{item['title']}</b>\n<a href='{item['link']}'>Читать полностью →</a>"
+          for item in news[:3]:
+              topic_emoji = pick_emoji(item['title'])
+              caption = (
+                  f"{cfg['emoji']} <b>{cfg['name']}</b>\n"
+                  f"📌 {item['date']}\n"
+                  f"{topic_emoji} <b>{item['title']}</b>\n"
+                  f"<a href='{item['link']}'>Читать полностью →</a>"
+              )
 
-              if item.get('image'):
-                  ok = send_telegram_photo(item['image'], caption)
-                  if not ok:
-                      send_telegram_text(caption)
-              else:
+              image = item.get('image') or cfg['fallback']
+              ok = send_telegram_photo(image, caption)
+              if not ok:
                   send_telegram_text(caption)
 
-              time.sleep(1)  # пауза между сообщениями
+              time.sleep(1)
 
           print(f"Done for {city_key}")
           EOF
