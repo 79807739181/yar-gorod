@@ -2,9 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 1. КОНФИГУРАЦИЯ ---
     const cities = {
-        'yaroslavl': { name: 'Ярославле', lat: 57.62, lon: 39.87 },
-        'moscow': { name: 'Москве', lat: 55.75, lon: 37.61 },
-        'spb': { name: 'Санкт-Петербурге', lat: 59.93, lon: 30.33 }
+        'yaroslavl': { name: 'Ярославле', lat: 57.62, lon: 39.87, mapCenter: '39.8845%2C57.6261' },
+        'moscow': { name: 'Москве', lat: 55.75, lon: 37.61, mapCenter: '37.618%2C55.755' },
+        'spb': { name: 'Санкт-Петербурге', lat: 59.93, lon: 30.33, mapCenter: '30.315%2C59.939' }
     };
     let currentCity = 'yaroslavl';
 
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 3. НОВОСТИ: читаем из news.json ---
+    // --- 3. НОВОСТИ ---
     async function fetchNews() {
         const container = document.getElementById('news-container');
         if (!container) return;
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 4. АФИША: читаем из events.json ---
+    // --- 4. АФИША ---
     async function fetchEvents() {
         const container = document.getElementById('events-container');
         if (!container) return;
@@ -81,7 +81,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 5. СМЕНА ГОРОДА ---
+    // --- 5. КАРТА (переключение) ---
+    const btnAttractions = document.getElementById('btn-attractions');
+    const btnTraffic = document.getElementById('btn-traffic');
+    const yandexMap = document.getElementById('yandex-map');
+
+    function updateMap(mode) {
+        if (!yandexMap) return;
+        const city = cities[currentCity];
+        const base = `https://yandex.ru/map-widget/v1/?ll=${city.mapCenter}&z=13&l=map`;
+        if (mode === 'traffic') {
+            yandexMap.src = `${base}&trf=1&text=Ярославль`;
+        } else {
+            yandexMap.src = `${base}&text=достопримечательности%20Ярославля`;
+        }
+    }
+
+    if (btnAttractions && btnTraffic && yandexMap) {
+        btnAttractions.addEventListener('click', () => {
+            updateMap('attractions');
+            btnAttractions.classList.add('active');
+            btnTraffic.classList.remove('active');
+        });
+        btnTraffic.addEventListener('click', () => {
+            updateMap('traffic');
+            btnTraffic.classList.add('active');
+            btnAttractions.classList.remove('active');
+        });
+    }
+
+    // --- 6. СМЕНА ГОРОДА ---
     const citySelect = document.getElementById('city-select');
     if (citySelect) {
         citySelect.addEventListener('change', (e) => {
@@ -89,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const titleEl = document.getElementById('main-title');
             if (titleEl) titleEl.innerText = `Главное в ${cities[currentCity].name}`;
             fetchWeather(currentCity);
+            updateMap('attractions'); // обновить карту под новый город
         });
     }
 
@@ -96,5 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchWeather(currentCity);
     fetchNews();
     fetchEvents();
+    updateMap('attractions');
     setInterval(() => fetchWeather(currentCity), 600000);
 });
