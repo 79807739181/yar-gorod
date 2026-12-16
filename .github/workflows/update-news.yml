@@ -15,16 +15,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch RSS for all cities
+      - name: Fetch RSS and send to Telegram
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python3 - << 'EOF'
           import urllib.request
+          import urllib.parse
           import xml.etree.ElementTree as ET
           import json
           from datetime import datetime
+          import os
+
+          token = os.environ.get('TG_TOKEN', '')
+          chat_id = os.environ.get('TG_CHAT', '')
 
           cities = {
               "yaroslavl": {
+                  "name": "Ярославль",
                   "news": "https://lifekostroma.ru/category/novosti/novosti-yaroslavlya/feed/",
                   "events": [
                       "https://lifekostroma.ru/category/afisha/feed/",
@@ -32,10 +41,12 @@ jobs:
                   ]
               },
               "moscow": {
+                  "name": "Москва",
                   "news": "https://lifekostroma.ru/category/novosti/feed/",
                   "events": ["https://kudago.com/msk/events/feed/"]
               },
               "spb": {
+                  "name": "Санкт-Петербург",
                   "news": "https://lifekostroma.ru/category/novosti/feed/",
                   "events": ["https://kudago.com/spb/events/feed/"]
               }
@@ -63,6 +74,26 @@ jobs:
                   print(f"Error {url}: {e}")
                   return []
 
+          def send_telegram(text):
+              if not token or not chat_id:
+                  print("Telegram skipped: no token/chat_id")
+                  return
+              try:
+                  url = f"https://api.telegram.org/bot{token}/sendMessage"
+                  data = urllib.parse.urlencode({
+                      'chat_id': chat_id,
+                      'text': text,
+                      'parse_mode': 'HTML',
+                      'disable_web_page_preview': 'true'
+                  }).encode()
+                  req = urllib.request.Request(url, data=data)
+                  urllib.request.urlopen(req, timeout=20)
+                  print("Telegram message sent")
+              except Exception as e:
+                  print(f"Telegram error: {e}")
+
+          all_messages = []
+
           for city_key, cfg in cities.items():
               news = fetch_rss(cfg["news"])
               if not news:
@@ -79,6 +110,16 @@ jobs:
                   events = [{"title": "Пока нет событий", "link": "#"}]
               with open(f'events-{city_key}.json', 'w', encoding='utf-8') as f:
                   json.dump(events, f, ensure_ascii=False, indent=2)
+
+              for item in news[:2]:
+                  all_messages.append(f"<b>{cfg['name']}</b> | {item['date']}\n{item['title']}\n{item['link']}")
+
+          if all_messages:
+              text = "\n\n".join(all_messages)
+              # Telegram ограничивает длину сообщения 4096 символами
+              if len(text) > 4000:
+                  text = text[:4000] + "\n\n..."
+              send_telegram(text)
 
           print("All cities updated")
           EOF
