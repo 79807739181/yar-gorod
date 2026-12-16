@@ -1,8 +1,32 @@
 [
   {
-    "title": "Не удалось загрузить новости",
-    "link": "#",
-    "date": "Сегодня",
-    "image": null
+    "title": "Полиция раскрыла схему с пропавшим оборудованием на петербургском предприятии",
+    "link": "https://piter.tv/event/_podrobnosti_zaderzhaniya_top_menedzherov_Gorelektrotransa_/",
+    "date": "16 декабря",
+    "image": "https://static.piter.tv/images/news_photos/UCj4VfuTiWTQJVlVOC9dd91tUeytinGt.webp"
+  },
+  {
+    "title": "Полиция проверяет ДТП с таксистом-стримером, сбившим женщину на Байконурской",
+    "link": "https://piter.tv/event/nachala_proverku_po_faktu_DTP/",
+    "date": "16 декабря",
+    "image": "https://static.piter.tv/images/news_photos/i6QF9geqJzS1bhmIBjwKkq81zzHv8Jfz.webp"
+  },
+  {
+    "title": "После пожара в ИК-6 в Петербурге проводят проверку",
+    "link": "https://piter.tv/event/pozhar_Gruzovoj_proezd_/",
+    "date": "16 декабря",
+    "image": "https://static.piter.tv/images/news_photos/Qce4Te6rIXVPpHqiMPoVGFK1ivGIoCt8.webp"
+  },
+  {
+    "title": "Коммунальщики Петербурга усилили очистку водоотводов перед потеплением",
+    "link": "https://piter.tv/event/prochistili_bolshe_tisyachi_vodostokov/",
+    "date": "16 декабря",
+    "image": "https://static.piter.tv/images/news_photos/InijRfOUtyUazWrLUlvmzPh1WzMI0h2y.webp"
+  },
+  {
+    "title": "\"Форма добра. ТОП 25\": в Петербурге наградили самых добрых добровольцев",
+    "link": "https://piter.tv/event/samie_dobrie_lyudi_spb/",
+    "date": "16 декабря",
+    "image": "https://static.piter.tv/images/news_photos/w7a7qmPPopVVcSvfakGVyYBbzoRsfBPz.webp"
   }
 ]
