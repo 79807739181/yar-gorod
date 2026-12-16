@@ -1,14 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- 1. КОНФИГУРАЦИЯ ---
     const cities = {
-        'yaroslavl': { name: 'Ярославле', lat: 57.62, lon: 39.87, mapCenter: '39.8845%2C57.6261' },
-        'moscow': { name: 'Москве', lat: 55.75, lon: 37.61, mapCenter: '37.618%2C55.755' },
-        'spb': { name: 'Санкт-Петербурге', lat: 59.93, lon: 30.33, mapCenter: '30.315%2C59.939' }
+        'yaroslavl': { name: 'Ярославле', lat: 57.62, lon: 39.87, mapCenter: '39.8845%2C57.6261', mapText: 'достопримечательности%20Ярославля' },
+        'moscow': { name: 'Москве', lat: 55.75, lon: 37.61, mapCenter: '37.618%2C55.755', mapText: 'достопримечательности%20Москвы' },
+        'spb': { name: 'Санкт-Петербурге', lat: 59.93, lon: 30.33, mapCenter: '30.315%2C59.939', mapText: 'достопримечательности%20Санкт-Петербурга' }
     };
     let currentCity = 'yaroslavl';
 
-    // --- 2. ПОГОДА ---
     async function fetchWeather(cityKey) {
         const city = cities[cityKey];
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current_weather=true`;
@@ -36,12 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 3. НОВОСТИ ---
-    async function fetchNews() {
+    async function fetchNews(cityKey) {
         const container = document.getElementById('news-container');
         if (!container) return;
         try {
-            const response = await fetch('./news.json');
+            const response = await fetch(`./news-${cityKey}.json`);
             const data = await response.json();
             container.innerHTML = '';
             data.slice(0, 4).forEach(item => {
@@ -54,17 +51,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             });
         } catch (error) {
-            console.error('Ошибка новостей:', error);
             container.innerHTML = '<p>Не удалось загрузить новости.</p>';
         }
     }
 
-    // --- 4. АФИША ---
-    async function fetchEvents() {
+    async function fetchEvents(cityKey) {
         const container = document.getElementById('events-container');
         if (!container) return;
         try {
-            const response = await fetch('./events.json');
+            const response = await fetch(`./events-${cityKey}.json`);
             const data = await response.json();
             container.innerHTML = '';
             data.slice(0, 4).forEach(item => {
@@ -76,12 +71,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             });
         } catch (error) {
-            console.error('Ошибка афиши:', error);
             container.innerHTML = '<p>Не удалось загрузить афишу.</p>';
         }
     }
 
-    // --- 5. КАРТА (переключение) ---
     const btnAttractions = document.getElementById('btn-attractions');
     const btnTraffic = document.getElementById('btn-traffic');
     const yandexMap = document.getElementById('yandex-map');
@@ -91,9 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const city = cities[currentCity];
         const base = `https://yandex.ru/map-widget/v1/?ll=${city.mapCenter}&z=13&l=map`;
         if (mode === 'traffic') {
-            yandexMap.src = `${base}&trf=1&text=Ярославль`;
+            yandexMap.src = `${base}&trf=1`;
         } else {
-            yandexMap.src = `${base}&text=достопримечательности%20Ярославля`;
+            yandexMap.src = `${base}&text=${city.mapText}`;
         }
     }
 
@@ -110,7 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 6. СМЕНА ГОРОДА ---
     const citySelect = document.getElementById('city-select');
     if (citySelect) {
         citySelect.addEventListener('change', (e) => {
@@ -118,14 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const titleEl = document.getElementById('main-title');
             if (titleEl) titleEl.innerText = `Главное в ${cities[currentCity].name}`;
             fetchWeather(currentCity);
-            updateMap('attractions'); // обновить карту под новый город
+            fetchNews(currentCity);
+            fetchEvents(currentCity);
+            updateMap('attractions');
         });
     }
 
-    // --- ИНИЦИАЛИЗАЦИЯ ---
     fetchWeather(currentCity);
-    fetchNews();
-    fetchEvents();
+    fetchNews(currentCity);
+    fetchEvents(currentCity);
     updateMap('attractions');
     setInterval(() => fetchWeather(currentCity), 600000);
 });
