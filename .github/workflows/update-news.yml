@@ -73,7 +73,9 @@ jobs:
                   "name": "Ярославль",
                   "emoji": "🏙️",
                   "fallback": "https://picsum.photos/800/450?random=1",
-                  "news": "https://lifekostroma.ru/category/novosti/novosti-yaroslavlya/feed/",
+                  "news": [
+                      "https://lifekostroma.ru/category/novosti/novosti-yaroslavlya/feed/"
+                  ],
                   "events": [
                       "https://lifekostroma.ru/category/afisha/feed/",
                       "https://lifekostroma.ru/category/afisha-yaroslavlya/feed/"
@@ -83,15 +85,25 @@ jobs:
                   "name": "Москва",
                   "emoji": "🌆",
                   "fallback": "https://picsum.photos/800/450?random=2",
-                  "news": "https://www.m24.ru/rss.xml",
-                  "events": ["https://kudago.com/msk/events/feed/"]
+                  "news": [
+                      "https://www.m24.ru/rss.xml",
+                      "https://moslenta.ru/rss"
+                  ],
+                  "events": [
+                      "https://kudago.com/msk/events/feed/"
+                  ]
               },
               "spb": {
                   "name": "Санкт-Петербург",
                   "emoji": "🌉",
                   "fallback": "https://picsum.photos/800/450?random=3",
-                  "news": "https://www.fontanka.ru/fontanka.rss",
-                  "events": ["https://kudago.com/spb/events/feed/"]
+                  "news": [
+                      "https://www.fontanka.ru/fontanka.rss",
+                      "https://spbdnevnik.ru/rss"
+                  ],
+                  "events": [
+                      "https://kudago.com/spb/events/feed/"
+                  ]
               }
           }
 
@@ -175,7 +187,11 @@ jobs:
           city_key = target_city
           cfg = cities[city_key]
 
-          news = fetch_rss(cfg["news"])
+          news = []
+          for url in cfg["news"]:
+              news = fetch_rss(url)
+              if news:
+                  break
           if not news:
               news = [{"title": "Не удалось загрузить новости", "link": "#", "date": "Сегодня", "image": None}]
 
