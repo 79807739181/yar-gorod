@@ -11,10 +11,8 @@
 </head>
 <body>
 
-    <!-- Анимация погоды на фоне -->
     <div id="weather-overlay" class="weather-overlay"></div>
 
-    <!-- Шапка -->
     <header>
         <h1>Городской Портал</h1>
         <div class="header-controls">
@@ -31,12 +29,10 @@
     </header>
 
     <main>
-        <!-- Главный заголовок -->
         <section class="hero">
             <h2 id="main-title">Главное в Ярославле</h2>
         </section>
 
-        <!-- Новости -->
         <section class="section-container">
             <h3 class="section-title">📢 Новости Telegram</h3>
             <div id="news-container" class="grid">
@@ -44,7 +40,6 @@
             </div>
         </section>
 
-        <!-- Афиша -->
         <section class="section-container">
             <h3 class="section-title">🎉 Афиша событий</h3>
             <div id="events-container" class="grid">
@@ -52,7 +47,6 @@
             </div>
         </section>
 
-        <!-- Реклама -->
         <section class="section-container">
             <div class="ad-banner">
                 <h3>Стань партнером портала!</h3>
@@ -61,20 +55,19 @@
             </div>
         </section>
 
-        <!-- Карты Яндекс -->
-        <section class="section-container maps-grid">
-            <div class="map-container">
-                <h4>📍 Куда сходить в Ярославле</h4>
-                <iframe src="https://yandex.ru/map-widget/v1/?ll=39.8845%2C57.6261&z=13&l=map&text=достопримечательности%20Ярославля" width="100%" height="350" frameborder="0" allowfullscreen="true"></iframe>
+        <!-- Карта с переключателем -->
+        <section class="section-container">
+            <h3 class="section-title">🗺 Карта города</h3>
+            <div class="map-controls">
+                <button id="btn-attractions" class="map-btn active">📍 Достопримечательности</button>
+                <button id="btn-traffic" class="map-btn">🚗 Пробки и аварии</button>
             </div>
             <div class="map-container">
-                <h4>🚗 Пробки и аварии</h4>
-                <iframe src="https://yandex.ru/map-widget/v1/?ll=39.8845%2C57.6261&z=13&l=map&trf=1&text=Ярославль" width="100%" height="350" frameborder="0" allowfullscreen="true"></iframe>
+                <iframe id="yandex-map" src="https://yandex.ru/map-widget/v1/?ll=39.8845%2C57.6261&z=13&l=map&text=достопримечательности%20Ярославля" width="100%" height="450" frameborder="0" allowfullscreen="true"></iframe>
             </div>
         </section>
     </main>
 
-    <!-- Подвал -->
     <footer>
         <p>© 2026 Городской Портал. Все права защищены.</p>
         <div class="footer-links">
