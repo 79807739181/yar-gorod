@@ -1,5 +1,11 @@
 [
   {
+    "title": "В четверг в Петербурге воздух прогреется до +5 градусов",
+    "link": "https://piter.tv/event/pogoda_v_spb_17_dekabrya/",
+    "date": "17 декабря",
+    "image": "https://static.piter.tv/images/news_photos/iyB2vEKfifEs7m7IpyFe4brkIgaVn6dN.webp"
+  },
+  {
     "title": "Работодателям Ленобласти установили новую минимальную зарплату на 2027 год",
     "link": "https://piter.tv/event/ozvuchili_minimalnuyu_zarplatu_v_2027_godu/",
     "date": "16 декабря",
@@ -22,11 +28,5 @@
     "link": "https://piter.tv/event/Kambolov_soobschil_Putinu/",
     "date": "16 декабря",
     "image": "https://static.piter.tv/images/news_photos/JrgnUbVS2HPdzVqzMdixg70aekTsaMuw.webp"
-  },
-  {
-    "title": "Почти 49 млн рублей направят на ликвидацию последствий разлива мазута в Петербурге",
-    "link": "https://piter.tv/event/Ochistit_Murinskij_ruchej_/",
-    "date": "16 декабря",
-    "image": "https://static.piter.tv/images/news_photos/RUKNuL20egczDTlSvSBsTYEC6i2y4naX.webp"
   }
 ]
