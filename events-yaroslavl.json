@@ -2,21 +2,25 @@
   {
     "title": "Концерты",
     "link": "https://lifekostroma.ru/afisha/koncerty-v-kostrome.html",
-    "date": "28 November"
+    "date": "28 ноября",
+    "image": null
   },
   {
     "title": "Спектакли",
     "link": "https://lifekostroma.ru/afisha/spektakli-v-kostrome.html",
-    "date": "28 November"
+    "date": "28 ноября",
+    "image": null
   },
   {
     "title": "Выставки",
     "link": "https://lifekostroma.ru/afisha/vystavki-v-kostrome.html",
-    "date": "28 November"
+    "date": "28 ноября",
+    "image": null
   },
   {
     "title": "Цирковые представления",
     "link": "https://lifekostroma.ru/afisha/cirk-kostroma-afisha.html",
-    "date": "27 November"
+    "date": "27 ноября",
+    "image": null
   }
 ]
