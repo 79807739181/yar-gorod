@@ -1,9 +1,21 @@
 [
   {
+    "title": "В Москве и Петербурге перед Новым годом прогнозируют дефицит курьеров до 30%",
+    "link": "https://piter.tv/event/deficit_kurerov_v_spb_i_msk/",
+    "date": "21 декабря",
+    "image": "https://static.piter.tv/images/news_photos/abHLtwGaHonOvX44v7g2zVr07vBgucol.webp"
+  },
+  {
     "title": "Новый участок Морской набережной свяжет Мичманскую и Флагманскую улицы",
     "link": "https://piter.tv/event/odobren_proekt_uchastka_Morskoj_naberezhnoj/",
     "date": "21 декабря",
     "image": "https://static.piter.tv/images/news_photos/jmWJihvzGTiLIjXLr035cebNBKy4qtD6.webp"
+  },
+  {
+    "title": "Путин обсудил развитие стратегического партнёрства с президентом Узбекистана на встрече в Петербурге",
+    "link": "https://piter.tv/event/Putin_i_prezident_Uzbekistana_v_spb_/",
+    "date": "21 декабря",
+    "image": "https://static.piter.tv/images/news_photos/8WNU4Kgmbl7uCesOQxvO1aqqsOgqeIv3.webp"
   },
   {
     "title": "В Петербурге возможны пробки из-за саммита СНГ: аэропорт предупредил пассажиров",
@@ -16,17 +28,5 @@
     "link": "https://piter.tv/event/pozhar_v_restorane_na_Lermontovskom/",
     "date": "21 декабря",
     "image": "https://static.piter.tv/images/news_photos/B17M59ozrhrj7DpstE4leuSJ0R4UXxHU.webp"
-  },
-  {
-    "title": "Пасмурно и до +6 градусов ожидается в Ленобласти во вторник",
-    "link": "https://piter.tv/event/pogoda_Lenoblast_22_dekabrya_2026/",
-    "date": "21 декабря",
-    "image": "https://static.piter.tv/images/news_photos/i8wQejLDfF92yzCe8E6W6d7Ch9L6GllE.webp"
-  },
-  {
-    "title": "Петербуржцы пожаловались на сбой мобильного интернета",
-    "link": "https://piter.tv/event/Peterburzhci_pozhalovalis_na_sboj_mobilnogo_interneta/",
-    "date": "21 декабря",
-    "image": "https://static.piter.tv/images/news_photos/aEjvfEcERQoKGbQX5tfckh5gidQeCrWk.webp"
   }
 ]
