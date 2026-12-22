@@ -1,5 +1,11 @@
 [
   {
+    "title": "В Петербурге 22 декабря будет дождливо и тепло",
+    "link": "https://piter.tv/event/pogoda_v_spb_22_dekabrya/",
+    "date": "22 декабря",
+    "image": "https://static.piter.tv/images/news_photos/9LQDGFtofE72Hk286o7uKagOdwrULpY7.webp"
+  },
+  {
     "title": "Более 500 новогодних подарков отправились из Ленобласти детям Донбасса",
     "link": "https://piter.tv/event/otpravili_bolee_500_podarkov/",
     "date": "21 декабря",
@@ -22,11 +28,5 @@
     "link": "https://piter.tv/event/Poezda_v_storonu_Gatchini/",
     "date": "21 декабря",
     "image": "https://static.piter.tv/images/news_photos/eTMrh3yKv7TQhFQ74qg3JNjssjD0qKnk.webp"
-  },
-  {
-    "title": "Путин провел отдельную встречу с президентом Узбекистана в Петербурге",
-    "link": "https://piter.tv/event/provel_vstrechu_s_Mirzieevim_v_Peterburge/",
-    "date": "21 декабря",
-    "image": "https://static.piter.tv/images/news_photos/IsThkYwBYo8MoYm1pd8e5f1XehkvzHtF.webp"
   }
 ]
