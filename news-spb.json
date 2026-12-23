@@ -1,9 +1,21 @@
 [
   {
+    "title": "Пожар в промзоне во Всеволожском районе: погибли три человека",
+    "link": "https://piter.tv/event/Pozhar_v_promzone_vo_Vsevolozhskom_rajone_pogibli_tri_cheloveka/",
+    "date": "23 декабря",
+    "image": "https://static.piter.tv/images/news_photos/zcfLt6m1zo9sjizV78iDiRLke7FRUaq4.webp"
+  },
+  {
     "title": "Мендель выступила с заявлением после нового удара ВС России",
     "link": "https://piter.tv/event/Mendel_vistupila_s_zayavleniem_posle_novogo_udara_VS_Rossii/",
     "date": "23 декабря",
     "image": "https://static.piter.tv/images/news_photos/DfLaT28LmY6uzWQyL7IlrSKCU6xP9MFP.webp"
+  },
+  {
+    "title": "Запрет на работу мигрантов изменил рынок доставки в Петербурге",
+    "link": "https://piter.tv/event/Nehvatku_kurerov_zafiksirovali_v_Peterburge/",
+    "date": "23 декабря",
+    "image": "https://static.piter.tv/images/news_photos/M5NjDRiwsoPKx2kuT0UCwcaDGD21z8fU.webp"
   },
   {
     "title": " В Росприроднадзоре призвали не тревожить нерп в период подготовки к размножению",
@@ -16,17 +28,5 @@
     "link": "https://piter.tv/event/Zaharova_natovci_vvodyat_svoi_narodi_v_glubochajshuyu_depressiyu/",
     "date": "23 декабря",
     "image": "https://video.inmedis.ru/STORAGE14/clip_bitrates/b25HN7HvYJOsl1UpqDwqDrx07vIl3HLg.mp4"
-  },
-  {
-    "title": "Посол США в Бельгии назвал биометрическую систему въезда в ЕС бардаком",
-    "link": "https://piter.tv/event/Posol_SShA_v_Belgii_nazval_biometricheskuyu_sistemu_vezda_v_ES_bardakom/",
-    "date": "23 декабря",
-    "image": "https://static.piter.tv/images/news_photos/HIb7VLTaVIIDIm0Ys6VqumkyOuG8jYL4.webp"
-  },
-  {
-    "title": "Теплая погода сохранится в Петербурге 24 декабря",
-    "link": "https://piter.tv/event/pogoda_v_spb_24_dekabrya/",
-    "date": "23 декабря",
-    "image": "https://static.piter.tv/images/news_photos/8XvNrboVRdrSJL7Legv1gSdkl8tOqmTn.webp"
   }
 ]
