@@ -1,5 +1,11 @@
 [
   {
+    "title": "Количество пожаров в Петербурге за год сократилось на 10,4%",
+    "link": "https://piter.tv/event/Pozharnie_Peterburga_sovershili_bolee_56_tisyach_viezdov/",
+    "date": "27 декабря",
+    "image": "https://static.piter.tv/images/news_photos/yE4Iap6CgiclwkSxHWx5SR8eYQKirorL.webp"
+  },
+  {
     "title": "Медцентр в Петербурге задержал выдачу результатов анализов на шесть дней",
     "link": "https://piter.tv/event/Roszdravnadzor_predostereg_medcentr/",
     "date": "27 декабря",
@@ -22,11 +28,5 @@
     "link": "https://piter.tv/event/Yagudin_ocenil_pobedu_uchenici_Plyuschenko/",
     "date": "27 декабря",
     "image": "https://static.piter.tv/images/news_photos/U2zhpPP00o2aMDcDyV3GBpbKcOOHyqhN.webp"
-  },
-  {
-    "title": "Четверо из десяти петербуржцев рассчитывают получить 13-ю зарплату за 2026 год",
-    "link": "https://piter.tv/event/Na_13_yu_zarplatu/",
-    "date": "27 декабря",
-    "image": "https://static.piter.tv/images/news_photos/5yPqulx8Q27FKNDuU48jUODHRRFmjBYg.webp"
   }
 ]
