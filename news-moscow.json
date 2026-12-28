@@ -1,8 +1,32 @@
 [
   {
-    "title": "Не удалось загрузить новости",
-    "link": "#",
-    "date": "Сегодня",
+    "title": "Соболезнования в связи с кончиной Татьяны Тарасовой",
+    "link": "https://www.mos.ru/mayor/telegrams/1902059/",
+    "date": "27 декабря",
     "image": null
+  },
+  {
+    "title": "В Москве ожидается туман",
+    "link": "https://www.mos.ru/news/item/180904073/",
+    "date": "27 декабря",
+    "image": "https://www.mos.ru/upload/newsfeed/articles/ad7730fdecf8f32c9a5e38f1a298e434/HKjhiqyyyfI0.jpg"
+  },
+  {
+    "title": "На катке в Парке Горького можно встретить известных артистов и режиссеров",
+    "link": "https://www.mos.ru/news/item/180897073/",
+    "date": "27 декабря",
+    "image": "https://www.mos.ru/upload/newsfeed/articles/259dbb16f187677f8f0e6f53e3b1eab9/aleksei_Frandetti.jpg"
+  },
+  {
+    "title": "От вызова скорой до действий при пожаре: как подготовиться к экстренным ситуациям с инструкциями на mos.ru",
+    "link": "https://www.mos.ru/news/item/180874073/",
+    "date": "27 декабря",
+    "image": "https://www.mos.ru/upload/newsfeed/articles/eb8f862be4aa3f4eed38021b9101b718/1-sluzhba-112-kgh.jpg"
+  },
+  {
+    "title": "Умный помощник в сервисе Russpass научился составлять персональные маршруты",
+    "link": "https://www.mos.ru/news/item/180830073/",
+    "date": "27 декабря",
+    "image": "https://www.mos.ru/upload/newsfeed/articles/89d5a475f221f958e70621789de48d9b/Russpass-ekosistema-dlya-puteshestvii-po-Rossii_07072026.jpg"
   }
 ]
