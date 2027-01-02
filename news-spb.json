@@ -1,5 +1,11 @@
 [
   {
+    "title": "Петербуржцев ждет насыщенная программа в Рождество",
+    "link": "https://piter.tv/event/rozhdestvo_v_spb/",
+    "date": "2 января",
+    "image": "https://static.piter.tv/images/news_photos/I9M3wlwNX3JwkmExK8UexqOnqbUFW19b.webp"
+  },
+  {
     "title": "Концерт Канье Уэста в Абу-Даби отменили из-за эскалации на Ближнем Востоке",
     "link": "https://piter.tv/event/Koncert_Kane_Uesta_v_Abu_Dabi_otmenili_iz_za_eskalacii_na_Blizhnem_Vostoke/",
     "date": "2 января",
@@ -22,11 +28,5 @@
     "link": "https://piter.tv/event/manul_iz_spb_v_msk/",
     "date": "2 января",
     "image": "https://static.piter.tv/images/news_photos/7Kdkvxc1pC2UUlShC5u4y5CTxk4z1xBo.webp"
-  },
-  {
-    "title": "Россия осудила новые удары США и Израиля по Ирану",
-    "link": "https://piter.tv/event/Rossiya_osudila_novie_udari_SShA_po_Iranu/",
-    "date": "2 января",
-    "image": "https://static.piter.tv/images/news_photos/dSCEVVoiJFxRLrsF8PWLgoGYcE8sJqtM.webp"
   }
 ]
